@@ -16,6 +16,13 @@
 
 /* Include polybench common header. */
 #include <polybench.h>
+#ifdef USE_STREAMING_SVE
+#include <arm_sme.h>
+#define STREAMING_ATTR __arm_streaming
+#else
+#define STREAMING_ATTR
+#endif
+
 
 /* Include benchmark-specific header. */
 #include "gramschmidt.h"
@@ -79,7 +86,7 @@ static
 void kernel_gramschmidt(int m, int n,
 			DATA_TYPE POLYBENCH_2D(A,M,N,m,n),
 			DATA_TYPE POLYBENCH_2D(R,N,N,n,n),
-			DATA_TYPE POLYBENCH_2D(Q,M,N,m,n))
+			DATA_TYPE POLYBENCH_2D(Q,M,N,m,n)) STREAMING_ATTR
 {
   int i, j, k;
 

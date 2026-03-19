@@ -16,6 +16,13 @@
 
 /* Include polybench common header. */
 #include <polybench.h>
+#ifdef USE_STREAMING_SVE
+#include <arm_sme.h>
+#define STREAMING_ATTR __arm_streaming
+#else
+#define STREAMING_ATTR
+#endif
+
 
 /* Include benchmark-specific header. */
 #include "adi.h"
@@ -68,7 +75,7 @@ void kernel_adi(int tsteps, int n,
 		DATA_TYPE POLYBENCH_2D(u,N,N,n,n),
 		DATA_TYPE POLYBENCH_2D(v,N,N,n,n),
 		DATA_TYPE POLYBENCH_2D(p,N,N,n,n),
-		DATA_TYPE POLYBENCH_2D(q,N,N,n,n))
+		DATA_TYPE POLYBENCH_2D(q,N,N,n,n)) STREAMING_ATTR
 {
   int t, i, j;
   DATA_TYPE DX, DY, DT;

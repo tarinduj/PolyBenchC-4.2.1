@@ -16,6 +16,13 @@
 
 /* Include polybench common header. */
 #include <polybench.h>
+#ifdef USE_STREAMING_SVE
+#include <arm_sme.h>
+#define STREAMING_ATTR __arm_streaming
+#else
+#define STREAMING_ATTR
+#endif
+
 
 /* Include benchmark-specific header. */
 #include "floyd-warshall.h"
@@ -62,7 +69,7 @@ void print_array(int n,
    including the call and return. */
 static
 void kernel_floyd_warshall(int n,
-			   DATA_TYPE POLYBENCH_2D(path,N,N,n,n))
+			   DATA_TYPE POLYBENCH_2D(path,N,N,n,n)) STREAMING_ATTR
 {
   int i, j, k;
 

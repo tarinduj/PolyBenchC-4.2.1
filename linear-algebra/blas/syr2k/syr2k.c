@@ -16,6 +16,13 @@
 
 /* Include polybench common header. */
 #include <polybench.h>
+#ifdef USE_STREAMING_SVE
+#include <arm_sme.h>
+#define STREAMING_ATTR __arm_streaming
+#else
+#define STREAMING_ATTR
+#endif
+
 
 /* Include benchmark-specific header. */
 #include "syr2k.h"
@@ -74,7 +81,7 @@ void kernel_syr2k(int n, int m,
 		  DATA_TYPE beta,
 		  DATA_TYPE POLYBENCH_2D(C,N,N,n,n),
 		  DATA_TYPE POLYBENCH_2D(A,N,M,n,m),
-		  DATA_TYPE POLYBENCH_2D(B,N,M,n,m))
+		  DATA_TYPE POLYBENCH_2D(B,N,M,n,m)) STREAMING_ATTR
 {
   int i, j, k;
 

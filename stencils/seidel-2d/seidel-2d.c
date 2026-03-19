@@ -16,6 +16,13 @@
 
 /* Include polybench common header. */
 #include <polybench.h>
+#ifdef USE_STREAMING_SVE
+#include <arm_sme.h>
+#define STREAMING_ATTR __arm_streaming
+#else
+#define STREAMING_ATTR
+#endif
+
 
 /* Include benchmark-specific header. */
 #include "seidel-2d.h"
@@ -60,7 +67,7 @@ void print_array(int n,
 static
 void kernel_seidel_2d(int tsteps,
 		      int n,
-		      DATA_TYPE POLYBENCH_2D(A,N,N,n,n))
+		      DATA_TYPE POLYBENCH_2D(A,N,N,n,n)) STREAMING_ATTR
 {
   int t, i, j;
 

@@ -16,6 +16,13 @@
 
 /* Include polybench common header. */
 #include <polybench.h>
+#ifdef USE_STREAMING_SVE
+#include <arm_sme.h>
+#define STREAMING_ATTR __arm_streaming
+#else
+#define STREAMING_ATTR
+#endif
+
 
 /* Include benchmark-specific header. */
 #include "symm.h"
@@ -76,7 +83,7 @@ void kernel_symm(int m, int n,
 		 DATA_TYPE beta,
 		 DATA_TYPE POLYBENCH_2D(C,M,N,m,n),
 		 DATA_TYPE POLYBENCH_2D(A,M,M,m,m),
-		 DATA_TYPE POLYBENCH_2D(B,M,N,m,n))
+		 DATA_TYPE POLYBENCH_2D(B,M,N,m,n)) STREAMING_ATTR
 {
   int i, j, k;
   DATA_TYPE temp2;

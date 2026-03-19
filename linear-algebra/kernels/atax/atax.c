@@ -16,6 +16,13 @@
 
 /* Include polybench common header. */
 #include <polybench.h>
+#ifdef USE_STREAMING_SVE
+#include <arm_sme.h>
+#define STREAMING_ATTR __arm_streaming
+#else
+#define STREAMING_ATTR
+#endif
+
 
 /* Include benchmark-specific header. */
 #include "atax.h"
@@ -66,7 +73,7 @@ void kernel_atax(int m, int n,
 		 DATA_TYPE POLYBENCH_2D(A,M,N,m,n),
 		 DATA_TYPE POLYBENCH_1D(x,N,n),
 		 DATA_TYPE POLYBENCH_1D(y,N,n),
-		 DATA_TYPE POLYBENCH_1D(tmp,M,m))
+		 DATA_TYPE POLYBENCH_1D(tmp,M,m)) STREAMING_ATTR
 {
   int i, j;
 

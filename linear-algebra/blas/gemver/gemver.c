@@ -16,6 +16,13 @@
 
 /* Include polybench common header. */
 #include <polybench.h>
+#ifdef USE_STREAMING_SVE
+#include <arm_sme.h>
+#define STREAMING_ATTR __arm_streaming
+#else
+#define STREAMING_ATTR
+#endif
+
 
 /* Include benchmark-specific header. */
 #include "gemver.h"
@@ -92,7 +99,7 @@ void kernel_gemver(int n,
 		   DATA_TYPE POLYBENCH_1D(w,N,n),
 		   DATA_TYPE POLYBENCH_1D(x,N,n),
 		   DATA_TYPE POLYBENCH_1D(y,N,n),
-		   DATA_TYPE POLYBENCH_1D(z,N,n))
+		   DATA_TYPE POLYBENCH_1D(z,N,n)) STREAMING_ATTR
 {
   int i, j;
 

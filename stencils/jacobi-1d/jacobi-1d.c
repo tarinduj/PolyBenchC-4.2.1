@@ -16,6 +16,13 @@
 
 /* Include polybench common header. */
 #include <polybench.h>
+#ifdef USE_STREAMING_SVE
+#include <arm_sme.h>
+#define STREAMING_ATTR __arm_streaming
+#else
+#define STREAMING_ATTR
+#endif
+
 
 /* Include benchmark-specific header. */
 #include "jacobi-1d.h"
@@ -64,7 +71,7 @@ static
 void kernel_jacobi_1d(int tsteps,
 			    int n,
 			    DATA_TYPE POLYBENCH_1D(A,N,n),
-			    DATA_TYPE POLYBENCH_1D(B,N,n))
+			    DATA_TYPE POLYBENCH_1D(B,N,n)) STREAMING_ATTR
 {
   int t, i;
 

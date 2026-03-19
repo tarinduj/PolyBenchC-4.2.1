@@ -16,6 +16,13 @@
 
 /* Include polybench common header. */
 #include <polybench.h>
+#ifdef USE_STREAMING_SVE
+#include <arm_sme.h>
+#define STREAMING_ATTR __arm_streaming
+#else
+#define STREAMING_ATTR
+#endif
+
 
 /* Include benchmark-specific header. */
 #include "trisolv.h"
@@ -66,7 +73,7 @@ static
 void kernel_trisolv(int n,
 		    DATA_TYPE POLYBENCH_2D(L,N,N,n,n),
 		    DATA_TYPE POLYBENCH_1D(x,N,n),
-		    DATA_TYPE POLYBENCH_1D(b,N,n))
+		    DATA_TYPE POLYBENCH_1D(b,N,n)) STREAMING_ATTR
 {
   int i, j;
 

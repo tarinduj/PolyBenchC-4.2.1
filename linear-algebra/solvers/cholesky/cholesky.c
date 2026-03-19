@@ -16,6 +16,13 @@
 
 /* Include polybench common header. */
 #include <polybench.h>
+#ifdef USE_STREAMING_SVE
+#include <arm_sme.h>
+#define STREAMING_ATTR __arm_streaming
+#else
+#define STREAMING_ATTR
+#endif
+
 
 /* Include benchmark-specific header. */
 #include "cholesky.h"
@@ -81,7 +88,7 @@ void print_array(int n,
    including the call and return. */
 static
 void kernel_cholesky(int n,
-		     DATA_TYPE POLYBENCH_2D(A,N,N,n,n))
+		     DATA_TYPE POLYBENCH_2D(A,N,N,n,n)) STREAMING_ATTR
 {
   int i, j, k;
 

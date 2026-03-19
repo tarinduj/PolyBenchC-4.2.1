@@ -16,6 +16,13 @@
 
 /* Include polybench common header. */
 #include <polybench.h>
+#ifdef USE_STREAMING_SVE
+#include <arm_sme.h>
+#define STREAMING_ATTR __arm_streaming
+#else
+#define STREAMING_ATTR
+#endif
+
 
 /* Include benchmark-specific header. */
 #include "fdtd-2d.h"
@@ -93,7 +100,7 @@ void kernel_fdtd_2d(int tmax,
 		    DATA_TYPE POLYBENCH_2D(ex,NX,NY,nx,ny),
 		    DATA_TYPE POLYBENCH_2D(ey,NX,NY,nx,ny),
 		    DATA_TYPE POLYBENCH_2D(hz,NX,NY,nx,ny),
-		    DATA_TYPE POLYBENCH_1D(_fict_,TMAX,tmax))
+		    DATA_TYPE POLYBENCH_1D(_fict_,TMAX,tmax)) STREAMING_ATTR
 {
   int t, i, j;
 

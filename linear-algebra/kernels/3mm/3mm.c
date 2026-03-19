@@ -16,6 +16,13 @@
 
 /* Include polybench common header. */
 #include <polybench.h>
+#ifdef USE_STREAMING_SVE
+#include <arm_sme.h>
+#define STREAMING_ATTR __arm_streaming
+#else
+#define STREAMING_ATTR
+#endif
+
 
 /* Include benchmark-specific header. */
 #include "3mm.h"
@@ -76,7 +83,7 @@ void kernel_3mm(int ni, int nj, int nk, int nl, int nm,
 		DATA_TYPE POLYBENCH_2D(F,NJ,NL,nj,nl),
 		DATA_TYPE POLYBENCH_2D(C,NJ,NM,nj,nm),
 		DATA_TYPE POLYBENCH_2D(D,NM,NL,nm,nl),
-		DATA_TYPE POLYBENCH_2D(G,NI,NL,ni,nl))
+		DATA_TYPE POLYBENCH_2D(G,NI,NL,ni,nl)) STREAMING_ATTR
 {
   int i, j, k;
 

@@ -16,6 +16,13 @@
 
 /* Include polybench common header. */
 #include <polybench.h>
+#ifdef USE_STREAMING_SVE
+#include <arm_sme.h>
+#define STREAMING_ATTR __arm_streaming
+#else
+#define STREAMING_ATTR
+#endif
+
 
 /* Include benchmark-specific header. */
 #include "heat-3d.h"
@@ -64,7 +71,7 @@ static
 void kernel_heat_3d(int tsteps,
 		      int n,
 		      DATA_TYPE POLYBENCH_3D(A,N,N,N,n,n,n),
-		      DATA_TYPE POLYBENCH_3D(B,N,N,N,n,n,n))
+		      DATA_TYPE POLYBENCH_3D(B,N,N,N,n,n,n)) STREAMING_ATTR
 {
   int t, i, j, k;
 

@@ -16,6 +16,13 @@
 
 /* Include polybench common header. */
 #include <polybench.h>
+#ifdef USE_STREAMING_SVE
+#include <arm_sme.h>
+#define STREAMING_ATTR __arm_streaming
+#else
+#define STREAMING_ATTR
+#endif
+
 
 /* Include benchmark-specific header. */
 #include "correlation.h"
@@ -68,7 +75,7 @@ void kernel_correlation(int m, int n,
 			DATA_TYPE POLYBENCH_2D(data,N,M,n,m),
 			DATA_TYPE POLYBENCH_2D(corr,M,M,m,m),
 			DATA_TYPE POLYBENCH_1D(mean,M,m),
-			DATA_TYPE POLYBENCH_1D(stddev,M,m))
+			DATA_TYPE POLYBENCH_1D(stddev,M,m)) STREAMING_ATTR
 {
   int i, j, k;
 
