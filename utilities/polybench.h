@@ -209,15 +209,8 @@ extern const unsigned int polybench_papi_eventlist[];
 #  undef polybench_start_instruments
 #  undef polybench_stop_instruments
 #  undef polybench_print_instruments
-#  ifndef POLYBENCH_KERNEL_REPS
-#   define POLYBENCH_KERNEL_REPS 1
-#  endif
-#  define polybench_start_instruments \
-     polybench_timer_start(); \
-     for (int _pb_rep = 0; _pb_rep < POLYBENCH_KERNEL_REPS; _pb_rep++) {
-#  define polybench_stop_instruments \
-     } \
-     polybench_timer_stop();
+#  define polybench_start_instruments polybench_timer_start();
+#  define polybench_stop_instruments polybench_timer_stop();
 #  define polybench_print_instruments polybench_timer_print();
 extern double polybench_program_total_flops;
 extern void polybench_timer_start();
